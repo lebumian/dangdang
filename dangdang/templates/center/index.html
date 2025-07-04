@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: #f0f2f5;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 200px;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .submenu {
+            display: none;
+            flex-direction: column;
+            margin-left: 10px;
+        }
+        .menu-group:hover .submenu {
+            display: flex;
+        }
+        .main-content {
+            margin-left: 200px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>{% extends "layout.html" %}
+
+{% block title %}个人中心{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>欢迎进入个人中心</h2>
+        <p>在这里你可以管理个人信息、商户，以及查看采集到的图书数据。</p>
+    </div>
+{% endblock %}
+</body>
+</html>

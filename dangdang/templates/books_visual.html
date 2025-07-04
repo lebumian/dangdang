@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>价格分布视图</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+
+    <h3>📊 图书价格视图</h3>
+
+    <form method="get" action="/books/visual" class="mb-4">
+        <select name="category" onchange="this.form.submit()">
+            <option value="">全部分类</option>
+            {% for label in categories %}
+                <option value="{{ label }}" {% if category == label %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <canvas id="priceChart" height="100"></canvas>
+
+    <script>
+        const prices = {{ prices | tojson }};
+        const bins = [0, 10, 20, 30, 50, 80, 100, 150, 200, 300, 500];
+        const labels = [];
+        const counts = Array(bins.length - 1).fill(0);
+
+        for (let i = 0; i < bins.length - 1; i++) {
+            labels.push(`${bins[i]}–${bins[i+1]}`);
+        }
+
+        for (let p of prices) {
+            for (let i = 0; i < bins.length - 1; i++) {
+                if (p >= bins[i] && p < bins[i+1]) {
+                    counts[i]++;
+                    break;
+                }
+            }
+        }
+
+        new Chart(document.getElementById('priceChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "价格区间分布",
+                    data: counts,
+                    backgroundColor: "#4e73df"
+                }]
+            }
+        });
+
+    </script>
+    <script>
+        console.log("📊 数据调试：", {{ prices|tojson }});
+    </script>
+</div>
+</body>
+</html>
